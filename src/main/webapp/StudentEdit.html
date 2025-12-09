@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>My Profile</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      padding: 30px;
+    }
+    table {
+      width: 60%;
+      margin: auto;
+      background: white;
+      border-collapse: collapse;
+      box-shadow: 0 0 10px #ccc;
+    }
+    th, td {
+      padding: 10px;
+      border: 1px solid #ccc;
+      text-align: left;
+    }
+    h2 {
+      text-align: center;
+    }
+    .actions {
+      text-align: center;
+      margin-top: 20px;
+    }
+    .btn {
+      padding: 8px 16px;
+      margin: 0 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .edit-btn {
+      background-color: #28a745;
+      color: white;
+    }
+    .delete-btn {
+      background-color:red;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>My Profile</h2>
+
+  <table>
+    <tr><th>Full Name</th><td id="fullname"></td></tr>
+    <tr><th>Roll No</th><td id="rollno"></td></tr>
+    <tr><th>College</th><td id="collegename"></td></tr>
+    <tr><th>Branch</th><td id="branch"></td></tr>
+    <tr><th>Email</th><td id="email-display"></td></tr>
+    <tr><th>Phone</th><td id="phone"></td></tr>
+  </table>
+
+  <div class="actions">
+    <form action="edit.html" method="get" style="display:inline;">
+      <input type="hidden" name="fullname" id="edit-fullname">
+      <input type="hidden" name="rollno" id="edit-rollno">
+      <input type="hidden" name="collegename" id="edit-collegename">
+      <input type="hidden" name="branch" id="edit-branch">
+      <input type="hidden" name="email" id="edit-email">
+      <input type="hidden" name="password" id="edit-password">
+      <input type="hidden" name="phone" id="edit-phone">
+      <button class="btn edit-btn" type="submit">Edit</button>
+    </form>
+
+    <form action="DeleteAccount" method="post" onsubmit="return confirm('Are you sure you want to delete your account?');" style="display:inline;">
+      <input type="hidden" name="email" id="delete-email">
+      <button class="btn delete-btn" type="submit">Delete</button>
+    </form>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    document.getElementById("fullname").textContent = params.get("fullname") || "";
+    document.getElementById("rollno").textContent = params.get("rollno") || "";
+    document.getElementById("collegename").textContent = params.get("collegename") || "";
+    document.getElementById("branch").textContent = params.get("branch") || "";
+    document.getElementById("email-display").textContent = params.get("email") || "";
+    document.getElementById("phone").textContent = params.get("phone") || "";
+
+    document.getElementById("edit-fullname").value = params.get("fullname") || "";
+    document.getElementById("edit-rollno").value = params.get("rollno") || "";
+    document.getElementById("edit-collegename").value = params.get("collegename") || "";
+    document.getElementById("edit-branch").value = params.get("branch") || "";
+    document.getElementById("edit-email").value = params.get("email") || "";
+    document.getElementById("edit-password").value = params.get("password") || "";
+    document.getElementById("edit-phone").value = params.get("phone") || "";
+    document.getElementById("delete-email").value = params.get("email") || "";
+  </script>
+
+</body>
+</html>

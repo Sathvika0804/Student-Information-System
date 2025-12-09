@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Student Details</title>
+  <style>
+    body {
+      background: #f5f5f5;
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: center;
+    }
+    input[type="text"], input[type="email"], input[type="password"] {
+      width: 90%;
+      padding: 6px;
+      border-radius: 4px;
+      border: 1px solid #aaa;
+    }
+    button {
+      padding: 6px 12px;
+      margin: 4px;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .edit-btn {
+      background-color: #2196F3;
+      color: white;
+    }
+    .save-btn {
+      background-color: #4CAF50;
+      color: white;
+    }
+    .delete-btn {
+      background-color: #f44336;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Student Details</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Full Name</th>
+        <th>Roll No</th>
+        <th>College</th>
+        <th>Branch</th>
+        <th>Email</th>
+        <th>Password</th>
+        <th>Phone</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <form action="UpdateDetails" method="post">
+          <td><input type="text" name="name" readonly></td>
+          <td><input type="text" name="rollno" readonly></td>
+          <td><input type="text" name="college" readonly></td>
+          <td><input type="text" name="branch" readonly></td>
+          <td><input type="email" name="email" readonly></td>
+          <td><input type="text" name="pass" readonly></td>
+          <td><input type="text" name="phone" readonly></td>
+          <td>
+            <button type="button" class="edit-btn" onclick="enableEdit(this)">Edit</button>
+            <button type="submit" class="save-btn" style="display: none;">Save</button>
+        </form>
+            <form action="DeleteAccount" method="post" style="display:inline;" onsubmit="return confirmDelete();">
+              <input type="hidden" name="email" value="john@example.com">
+              <button type="submit" class="delete-btn">Delete</button>
+            </form>
+          </td>
+      </tr>
+
+
+    </tbody>
+  </table>
+  
+    <script>
+    function enableEdit(btn) {
+      const row = btn.closest("tr");
+      const inputs = row.querySelectorAll("input");
+
+      inputs.forEach(input => {
+        if (input.name !== "rollno" && input.name !== "email") {
+          input.readOnly = false;
+          input.style.border = "1px solid #ccc";
+        }
+      });
+
+      btn.textContent = "Update";
+      btn.style.backgroundColor = "orange";
+      btn.onclick = function () {
+        updateDetails(this);
+      };
+    }
+
+    function updateDetails(btn) {
+      const row = btn.closest("tr");
+
+      const fullName = row.querySelector("input[name='fullname']").value;
+      const rollNo = row.querySelector("input[name='rollno']").value;
+      const college = row.querySelector("input[name='college']").value;
+      const branch = row.querySelector("input[name='branch']").value;
+      const email = row.querySelector("input[name='email']").value;
+      const password = row.querySelector("input[name='password']").value;
+      const phone = row.querySelector("input[name='phone']").value;
+
+      fetch("UpdateDetails", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: `nm=${fullName}&rn=${rollNo}&cn=${college}&br=${branch}&email=${email}&pass=${password}&pn=${phone}`
+      })
+      .then(res => {
+        if (res.ok) {
+          alert("Updated successfully");
+
+          const inputs = row.querySelectorAll("input");
+          inputs.forEach(input => {
+            input.readOnly = true;
+            input.style.border = "none";
+          });
+
+          btn.textContent = "Edit";
+          btn.style.backgroundColor = "green";
+          btn.onclick = function () {
+            enableEdit(this);
+          };
+        } else {
+          alert("Update failed");
+        }
+      });
+    }
+
+    function deleteRow(btn) {
+      const row = btn.closest("tr");
+      const email = row.querySelector("input[name='email']").value;
+
+      if (confirm("Are you sure to delete this student?")) {
+        fetch("DeleteAccount", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: `email=${email}`
+        }).then(res => {
+          if (res.ok) {
+            row.remove();
+            alert("Deleted successfully");
+          } else {
+            alert("Delete failed");
+          }
+        });
+      }
+    }
+  </script>
+
+</body>
+</html>

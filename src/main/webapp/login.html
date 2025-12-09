@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Login Page</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: white;
+      display: flex;
+      height: 100vh;
+      align-items: center;
+      justify-content: center;
+    }
+    .con {
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 400px;
+    }
+    .a1 {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 20px;
+      font-size: 16px;
+    }
+    .login-btn {
+      background-color: green;
+      color: white;
+      padding: 12px 30px;
+      border: none;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .btn-link {
+      margin-top: 10px;
+      display: inline-block;
+      color: blue;
+      border: 2px solid black;
+      background-color:blue;
+      color: white;
+      padding: 12px 30px;
+      border: none;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .radio-group {
+      margin-bottom: 15px;
+    }
+    
+  </style>
+</head>
+<body>
+
+  <div class="con">
+    <h2 id="loginTitle">Student Login</h2>
+    
+    <form action="LoginInfo" method="post" id="loginForm">
+      <input class="a1" type="text" name="email" id="email" placeholder="Enter Email ID" required>
+      <input class="a1" type="password" name="pass" id="password" placeholder="Enter Password" required>
+
+      <div class="radio-group">
+        <label><input type="radio" name="usertype" value="admin" onclick="selectRole('admin')"> Admin Login</label>
+        <label><input type="radio" name="usertype" value="student" onclick="selectRole('student')" checked> Student Login</label>
+      </div>
+
+      <input type="hidden" name="role" id="role" value="student">
+
+      <button class="login-btn" type="submit">Login</button>
+      <br><br>
+      <a href="CreateAccount.html" class="btn-link">Create Account</a>
+    </form>
+  </div>
+
+  <script>
+    function selectRole(role) {
+      document.getElementById("role").value = role;
+      document.getElementById("loginTitle").textContent =
+        role === "admin" ? "Admin Login" : "Student Login";
+    }
+  </script>
+
+</body>
+</html>

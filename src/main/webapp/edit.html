@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Student</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      padding: 30px;
+    }
+    .form-container {
+      width: 400px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px #ccc;
+    }
+    h2 {
+      text-align: center;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="tel"] {
+      width: 100%;
+      padding: 8px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    input[readonly] {
+      background-color: #eee;
+      cursor: not-allowed;
+    }
+    button {
+      background-color: green;
+      color: white;
+      padding: 10px;
+      width: 100%;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h2>Edit Student Details</h2>
+    <form action="UpdateDetails" method="post">
+      <label>Full Name:</label>
+      <input type="text" name="name" id="name" required>
+
+      <label>Roll No:</label>
+      <input type="text" name="rollno" id="rollno" readonly>
+
+      <label>College Name:</label>
+      <input type="text" name="college" id="college" required>
+
+      <label>Branch:</label>
+      <input type="text" name="branch" id="branch" required>
+
+      <label>Email:</label>
+      <input type="email" name="email" id="email" readonly>
+
+      <label>Password:</label>
+      <input type="password" name="pass" id="pass" required>
+
+      <label>Phone:</label>
+      <input type="tel" name="phone" id="phone" required>
+
+      <button type="submit">Update</button>
+    </form>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    document.getElementById("name").value = params.get("fullname") || "";
+    document.getElementById("rollno").value = params.get("rollno") || "";
+    document.getElementById("college").value = params.get("collegename") || "";
+    document.getElementById("branch").value = params.get("branch") || "";
+    document.getElementById("email").value = params.get("email") || "";
+    document.getElementById("pass").value = params.get("password") || "";
+    document.getElementById("phone").value = params.get("phone") || "";
+  </script>
+
+</body>
+</html>
+
